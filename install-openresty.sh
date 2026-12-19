@@ -135,32 +135,13 @@ if [ -f "$CONF_FILE" ]; then
     # Tao san cac thu muc
     mkdir -p /usr/local/openresty/nginx/conf/conf.d \
              /usr/local/openresty/nginx/conf/sites-enabled \
-             /usr/local/openresty/nginx/conf/sites-available \
-             /usr/local/openresty/nginx/conf/includes
-
+             /usr/local/openresty/nginx/conf/sites-available 
     # Install shared include files in both container and host installs.
-    # Kiem tra neu KHONG phai container VA KHONG phai docker compose
-    if ! is_in_container && ! is_docker_compose; then
-        # Xu ly khi dang chay truc tiep o may Host
-        echo "==> Dang chay truc tiep tren may Host"
-        echo "==> Shared includes installed for host deployment"
-        if [ -d "${SCRIPT_DIR}/includes" ]; then
-            cp -ra "${SCRIPT_DIR}/includes" /usr/local/openresty/nginx/conf/
-        fi
-    fi
-    
-    for security_file in 00-shared-memory.conf cloudflare-realip.conf rate_limit.conf; do
-        ln -sfn "/usr/local/openresty/nginx/conf/includes/security/${security_file}" \
-            "/usr/local/openresty/nginx/conf/conf.d/${security_file}"
-    done
     for log_file in json_log_format.conf time_iso8601.conf; do
-        ln -sfn "/usr/local/openresty/nginx/conf/includes/log/${log_file}" \
-            "/usr/local/openresty/nginx/conf/conf.d/${log_file}"
+         ln -sfn "/usr/local/openresty/nginx/conf/includes/log/${log_file}" \
+             "/usr/local/openresty/nginx/conf/conf.d/${log_file}"
     done
-    for site_file in default-site.conf lua_unban_api.conf; do
-        ln -sfn "/usr/local/openresty/nginx/conf/includes/site/${site_file}" \
-            "/usr/local/openresty/nginx/conf/sites-enabled/${site_file}"
-    done
+
 
     # Tao san 1 file config mau/fallback de tranh loi glob include khi thu muc trong
     touch /usr/local/openresty/nginx/conf/conf.d/default.conf
