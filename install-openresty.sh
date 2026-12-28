@@ -140,8 +140,29 @@ if [ -f "$CONF_FILE" ]; then
             "/usr/local/openresty/nginx/conf/conf.d/${log_file}"
     done
 
-    # Tao san 1 file config mau/fallback de tranh loi glob include khi thu muc trong
-    touch /usr/local/openresty/nginx/conf/conf.d/default.conf
+    # Copy file default.conf tu repo vao conf.d/ (co xac nhan ghi de neu da ton tai)
+    DEFAULT_CONF_DEST="/usr/local/openresty/nginx/conf/conf.d/default.conf"
+    if [ ! -f "${SCRIPT_DIR}/default.conf" ]; then
+        echo "Loi: Khong tim thay file ${SCRIPT_DIR}/default.conf" >&2
+        exit 1
+    fi
+
+    if [ -f "$DEFAULT_CONF_DEST" ]; then
+        read -r -p "File ${DEFAULT_CONF_DEST} already exists. Do you want to overwrite it with the new default.conf from the repo? [y/N]: " confirm_overwrite
+        case "$confirm_overwrite" in
+            [yY]|[yY][eE][sS])
+                cp -a "$DEFAULT_CONF_DEST" "${DEFAULT_CONF_DEST}.old"
+                cp -a "${SCRIPT_DIR}/default.conf" "$DEFAULT_CONF_DEST"
+                echo "==> Backed up existing default.conf to ${DEFAULT_CONF_DEST}.old and copied new default.conf."
+                ;;
+            *)
+                echo "==> Keeping existing ${DEFAULT_CONF_DEST}. Continuing..."
+                ;;
+        esac
+    else
+        cp -a "${SCRIPT_DIR}/default.conf" "$DEFAULT_CONF_DEST"
+        echo "==> Copied ${SCRIPT_DIR}/default.conf to ${DEFAULT_CONF_DEST}."
+    fi
 
     # Chen directive include truoc dau } dong khoi http cuoi cung (an toan ke ca khi cuoi file co dong trong)
     if ! grep -Fq 'include /usr/local/openresty/nginx/conf/conf.d/*.conf;' "$CONF_FILE"; then
