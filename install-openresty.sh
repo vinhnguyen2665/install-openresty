@@ -142,6 +142,7 @@ if [ -f "$CONF_FILE" ]; then
 
     # Copy file default.conf tu repo vao conf.d/ (co xac nhan ghi de neu da ton tai)
     DEFAULT_CONF_DEST="/usr/local/openresty/nginx/conf/conf.d/default.conf"
+    COPIED_DEFAULT_CONF=false
     if [ ! -f "${SCRIPT_DIR}/default.conf" ]; then
         echo "Loi: Khong tim thay file ${SCRIPT_DIR}/default.conf" >&2
         exit 1
@@ -153,6 +154,7 @@ if [ -f "$CONF_FILE" ]; then
             [yY]|[yY][eE][sS])
                 cp -a "$DEFAULT_CONF_DEST" "${DEFAULT_CONF_DEST}.old"
                 cp -a "${SCRIPT_DIR}/default.conf" "$DEFAULT_CONF_DEST"
+                COPIED_DEFAULT_CONF=true
                 echo "==> Backed up existing default.conf to ${DEFAULT_CONF_DEST}.old and copied new default.conf."
                 ;;
             *)
@@ -161,6 +163,7 @@ if [ -f "$CONF_FILE" ]; then
         esac
     else
         cp -a "${SCRIPT_DIR}/default.conf" "$DEFAULT_CONF_DEST"
+        COPIED_DEFAULT_CONF=true
         echo "==> Copied ${SCRIPT_DIR}/default.conf to ${DEFAULT_CONF_DEST}."
     fi
 
@@ -193,3 +196,7 @@ echo "==> Kiem tra cu phap Nginx:"
 /usr/local/openresty/nginx/sbin/nginx -t
 
 echo "==> Cai dat thanh cong OpenResty!"
+
+if [ "${COPIED_DEFAULT_CONF:-false}" = true ]; then
+    echo "NOTE: default.conf was copied from the repo. Please update the 'alias' path in /usr/local/openresty/nginx/conf/conf.d/default.conf to match your error_page directory."
+fi
