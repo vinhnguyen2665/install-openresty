@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Error Page V01 | Colorlib</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+      :where(html) :is(html, body, div, span, p, a, h1, h2, h3, h4, h5, h6, label, input, select, option, optgroup, textarea, button, form, fieldset, legend, ul, ol, li, dl, dt, dd, figure, figcaption, section, article, header, footer, nav, main, aside, strong, b, em, i, small, sub, sup, blockquote, pre, code, picture, progress, output, summary, details, address, abbr, mark),
+      :is(html, body) {
+        all: revert;
+      }
+
+      :where(html) input::-webkit-datetime-edit,
+      :where(html) input::-webkit-datetime-edit-fields-wrapper,
+      :where(html) input::-webkit-datetime-edit-text,
+      :where(html) input::-webkit-datetime-edit-month-field,
+      :where(html) input::-webkit-datetime-edit-day-field,
+      :where(html) input::-webkit-datetime-edit-year-field {
+        all: revert;
+      }
+
+      /* Chrome maps the hidden attribute to display:none below author styles, so the
+   revert above would show every hidden element. Put it back at the weight of
+   one class: the snippet's own class rules can still override it, as they
+   could the browser default. */
+      :where(html) [hidden]:where(:not([hidden="until-found" i])) {
+        display: none;
+      }
+
+      :where(html) :is(img, svg) {
+        vertical-align: revert;
+      }
+
+      :where(html) :is(img, table, thead, tbody, tfoot, tr, th, td, caption, hr, iframe, video) {
+        box-sizing: revert;
+      }
+
+      :where(html) img {
+        border-style: revert;
+      }
+
+      :where(html) table {
+        border-collapse: revert;
+        caption-side: revert;
+      }
+
+      :where(html) caption {
+        padding-top: revert;
+        padding-bottom: revert;
+        color: revert;
+        text-align: revert;
+      }
+
+      :where(html) th {
+        text-align: revert;
+      }
+
+      :where(html) :is(thead, tbody, tfoot, tr, td, th) {
+        border-color: revert;
+        border-style: revert;
+        border-width: revert;
+      }
+
+      :where(html) hr {
+        margin: revert;
+        color: revert;
+        background-color: revert;
+        border: revert;
+        opacity: revert;
+        height: revert;
+        overflow: revert;
+      }
+
+      @font-face {
+        font-family: 'Space Grotesk';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(../fonts/space-grotesk-400-latin-ext.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+
+      @font-face {
+        font-family: 'Space Grotesk';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(../fonts/space-grotesk-400-latin.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: 'Space Grotesk';
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url(../fonts/space-grotesk-500-latin-ext.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+
+      @font-face {
+        font-family: 'Space Grotesk';
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url(../fonts/space-grotesk-500-latin.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: 'Space Grotesk';
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url(../fonts/space-grotesk-600-latin-ext.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+
+      @font-face {
+        font-family: 'Space Grotesk';
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url(../fonts/space-grotesk-600-latin.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      @font-face {
+        font-family: 'Space Grotesk';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(../fonts/space-grotesk-700-latin-ext.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+
+      @font-face {
+        font-family: 'Space Grotesk';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(../fonts/space-grotesk-700-latin.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+
+      .cl-icon {
+        height: 1em;
+        width: auto;
+        fill: currentColor;
+        display: inline-block;
+      }
+
+      body {
+        margin: 0;
+        background: #f4f1ea;
+        font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+
+      .cl-error01 {
+        --cl-error01-ink: #16140f;
+        --cl-error01-muted: #5a554b;
+        --cl-error01-paper: #f4f1ea;
+        --cl-error01-card: #fffdf8;
+        --cl-error01-line: #ddd6c7;
+        --cl-error01-accent: #e8431f;
+        --cl-error01-accent-soft: #ffe1d6;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        color: var(--cl-error01-ink);
+        background: var(--cl-error01-paper);
+        font-size: 16px;
+        line-height: 1.55;
+      }
+
+      .cl-error01 *,
+      .cl-error01 *::before,
+      .cl-error01 *::after {
+        box-sizing: border-box;
+      }
+
+      .cl-error01 [hidden] {
+        display: none !important;
+      }
+
+      :where(.cl-error01) a {
+        color: inherit;
+      }
+
+      .cl-error01 :focus-visible {
+        outline: 3px solid var(--cl-error01-accent);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      .cl-error01__sr {
+        position: absolute !important;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .cl-error01__bar {
+        width: 100%;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 24px 24px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .cl-error01__logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 19px;
+        letter-spacing: -.02em;
+        text-decoration: none;
+      }
+
+      .cl-error01__nav {
+        display: flex;
+        gap: 6px;
+      }
+
+      .cl-error01__nav a {
+        padding: 8px 12px;
+        border-radius: 999px;
+        color: var(--cl-error01-muted);
+        font-size: 15px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color .15s, color .15s;
+      }
+
+      .cl-error01__nav a:hover {
+        background: #e9e3d6;
+        color: var(--cl-error01-ink);
+      }
+
+      .cl-error01__main {
+        flex: 1;
+        width: 100%;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: clamp(32px, 6vw, 72px) 24px;
+        /* display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); */
+        display: flex;
+        gap: clamp(32px, 6vw, 88px);
+        align-items: center;
+
+        .cl-error01__intro {
+          margin: 0 auto 0 auto;
+        }
+      }
+
+      .cl-error01__code {
+        margin: 0 0 8px;
+        font-size: clamp(132px, 22vw, 320px);
+        font-weight: 700;
+        line-height: .78;
+        letter-spacing: -.075em;
+        color: var(--cl-error01-ink);
+        user-select: none;
+      }
+
+      .cl-error01__zero {
+        display: inline-block;
+        color: transparent;
+        -webkit-text-stroke: clamp(3px, .5vw, 6px) var(--cl-error01-accent);
+        animation: cl-error01-tilt 6s ease-in-out infinite;
+        transform-origin: 50% 60%;
+      }
+
+      @keyframes cl-error01-tilt {
+
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+
+        50% {
+          transform: rotate(-8deg) translateY(-4px);
+        }
+      }
+
+      .cl-error01__title {
+        margin: 28px 0 14px;
+        max-width: 14em;
+        font-size: clamp(28px, 3.4vw, 44px);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -.03em;
+      }
+
+      .cl-error01__text {
+        margin: 0 0 28px;
+        max-width: 34em;
+        color: var(--cl-error01-muted);
+        font-size: 17px;
+      }
+
+      .cl-error01__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .cl-error01__primary,
+      .cl-error01__secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 0 22px;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform .15s, background-color .15s, box-shadow .15s;
+      }
+
+      .cl-error01__primary {
+        border: 0;
+        background: var(--cl-error01-ink);
+        color: var(--cl-error01-paper);
+        box-shadow: 4px 4px 0 var(--cl-error01-accent);
+      }
+
+      .cl-error01__primary:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--cl-error01-accent);
+      }
+
+      .cl-error01__primary:active {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--cl-error01-accent);
+      }
+
+      .cl-error01__secondary {
+        border: 2px solid var(--cl-error01-ink);
+        background: transparent;
+        color: var(--cl-error01-ink);
+      }
+
+      .cl-error01__secondary:hover {
+        background: #e9e3d6;
+      }
+
+      .cl-error01__panel {
+        padding: clamp(22px, 3vw, 32px);
+        background: var(--cl-error01-card);
+        border: 2px solid var(--cl-error01-ink);
+        border-radius: 22px;
+        box-shadow: 10px 10px 0 var(--cl-error01-ink);
+      }
+
+      .cl-error01__panel-title {
+        margin: 0 0 16px;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -.02em;
+      }
+
+      .cl-error01__search {
+        margin: 0;
+      }
+
+      .cl-error01__label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--cl-error01-muted);
+      }
+
+      .cl-error01__field {
+        position: relative;
+      }
+
+      .cl-error01__icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--cl-error01-muted);
+        pointer-events: none;
+      }
+
+      .cl-error01__input {
+        width: 100%;
+        height: 52px;
+        padding: 0 46px 0 44px;
+        border: 2px solid var(--cl-error01-line);
+        border-radius: 14px;
+        background: #fff;
+        color: inherit;
+        font: inherit;
+        font-size: 16px;
+        transition: border-color .15s, box-shadow .15s;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+
+      .cl-error01__input::placeholder {
+        color: #7a7466;
+      }
+
+      .cl-error01__input:focus {
+        outline: none;
+        border-color: var(--cl-error01-ink);
+        box-shadow: 0 0 0 4px var(--cl-error01-accent-soft);
+      }
+
+      .cl-error01__kbd {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        min-width: 24px;
+        padding: 1px 6px;
+        border: 1px solid var(--cl-error01-line);
+        border-bottom-width: 2px;
+        border-radius: 6px;
+        background: var(--cl-error01-paper);
+        color: var(--cl-error01-muted);
+        font: 600 13px/1.4 inherit;
+        text-align: center;
+      }
+
+      .cl-error01__input:focus~.cl-error01__kbd {
+        opacity: 0;
+      }
+
+      .cl-error01__count {
+        margin: 14px 0 8px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        color: var(--cl-error01-muted);
+      }
+
+      .cl-error01__list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 2px;
+      }
+
+      .cl-error01__link {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas: "tag name" "tag path";
+        column-gap: 12px;
+        align-items: center;
+        padding: 10px 12px;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: background-color .15s;
+      }
+
+      .cl-error01__link:hover {
+        background: var(--cl-error01-accent-soft);
+      }
+
+      .cl-error01__tag {
+        grid-area: tag;
+        align-self: start;
+        margin-top: 2px;
+        min-width: 86px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #efe9dc;
+        color: #4a453c;
+        font-size: 12px;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .cl-error01__name {
+        grid-area: name;
+        font-weight: 600;
+      }
+
+      .cl-error01__path {
+        grid-area: path;
+        color: var(--cl-error01-muted);
+        font-size: 13px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      .cl-error01__mark {
+        background: #ffd24a;
+        color: inherit;
+        border-radius: 3px;
+        padding: 0 1px;
+      }
+
+      .cl-error01__empty {
+        padding: 18px 14px;
+        border: 2px dashed var(--cl-error01-line);
+        border-radius: 14px;
+      }
+
+      .cl-error01__empty-title {
+        margin: 0 0 4px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+      }
+
+      .cl-error01__empty-text {
+        margin: 0;
+        color: var(--cl-error01-muted);
+      }
+
+      .cl-error01__empty-text a {
+        color: #b52d0f;
+        font-weight: 600;
+      }
+
+      .cl-error01__foot {
+        width: 100%;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px 28px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 24px;
+        color: var(--cl-error01-muted);
+        font-size: 14px;
+      }
+
+      .cl-error01__foot a {
+        color: var(--cl-error01-ink);
+        font-weight: 600;
+      }
+
+      .cl-error01__ref {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13px;
+      }
+
+      @media (max-width: 900px) {
+        .cl-error01__main {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .cl-error01__nav a:not(:last-child) {
+          display: none;
+        }
+
+        .cl-error01__bar {
+          padding: 18px 16px 0;
+        }
+
+        .cl-error01__main {
+          padding: 32px 16px 40px;
+        }
+
+        .cl-error01__foot {
+          padding: 0 16px 24px;
+        }
+
+        .cl-error01__panel {
+          box-shadow: 6px 6px 0 var(--cl-error01-ink);
+        }
+
+        .cl-error01__tag {
+          min-width: 0;
+        }
+
+        .cl-error01__link {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas: "tag" "name" "path";
+          row-gap: 2px;
+        }
+
+        .cl-error01__tag {
+          justify-self: start;
+        }
+
+        .cl-error01__actions>* {
+          flex: 1 1 auto;
+          justify-content: center;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cl-error01__zero {
+          animation: none;
+        }
+
+        .cl-error01 *,
+        .cl-error01 *::before,
+        .cl-error01 *::after {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="cl-error01">
+      <main class="cl-error01__main">
+        <div class="cl-error01__intro">
+          <p class="cl-error01__code" aria-hidden="true">4<span class="cl-error01__zero">0</span>4</p>
+          <h1 class="cl-error01__title"><span class="cl-error01__sr">Error 404. </span>Page Not Found</h1>
+          <p class="cl-error01__text">The page you are looking for might have been removed, had its name changed, or is
+            temporarily unavailable.</p>
+        </div>
+      </main>
+    </div>
+    <script>
+      /*!
+ * error-page-01 - Colorlib. No jQuery, no framework.
+ * Behaviours: own-script
+ */
+      /* The page's own script, unchanged: it never needed jQuery. */
+      (() => {
+        'use strict';
+
+        const root = document.querySelector('.cl-error01');
+        if (!root) return;
+
+
+        const initFilter = () => {
+          const form = root.querySelector('[data-search]');
+          const input = root.querySelector('#cl-error01-q');
+          const count = root.querySelector('[data-count]');
+          const empty = root.querySelector('[data-empty]');
+          const term = root.querySelector('[data-term]');
+          const full = root.querySelector('[data-full]');
+          const items = [...root.querySelectorAll('.cl-error01__item')];
+          if (!form || !input || !items.length) return;
+
+          const names = items.map((li) => {
+            const el = li.querySelector('.cl-error01__name');
+            return { el, text: el.textContent };
+          });
+          const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+          let timer = 0;
+
+          const highlight = (el, text, q) => {
+            el.textContent = '';
+            const at = q ? norm(text).indexOf(q) : -1;
+            if (at < 0) { el.textContent = text; return; }
+            const mark = document.createElement('mark');
+            mark.className = 'cl-error01__mark';
+            mark.textContent = text.slice(at, at + q.length);
+            el.append(text.slice(0, at), mark, text.slice(at + q.length));
+          };
+
+          const run = () => {
+            const raw = input.value.trim();
+            const q = norm(raw);
+            let shown = 0;
+            items.forEach((li, i) => {
+              const hay = norm(`${names[i].text} ${li.dataset.keywords || ''} ${li.querySelector('.cl-error01__path').textContent}`);
+              const hit = !q || q.split(/\s+/).every((w) => hay.includes(w));
+              li.hidden = !hit;
+              if (hit) shown += 1;
+              highlight(names[i].el, names[i].text, q);
+            });
+            empty.hidden = shown > 0;
+            term.textContent = raw;
+            if (full) full.setAttribute('href', `#search=${encodeURIComponent(raw)}`);
+
+            window.clearTimeout(timer);
+            timer = window.setTimeout(() => {
+              if (!q) count.textContent = `${items.length} popular pages`;
+              else count.textContent = shown ? `${shown} ${shown === 1 ? 'page matches' : 'pages match'} “${raw}”` : 'No matching pages';
+            }, 250);
+          };
+
+          input.addEventListener('input', run);
+          input.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && input.value) { e.preventDefault(); input.value = ''; run(); }
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              const first = items.find((li) => !li.hidden);
+              if (first) first.querySelector('a').focus();
+            }
+          });
+          form.addEventListener('submit', (e) => e.preventDefault());
+
+
+          document.addEventListener('keydown', (e) => {
+            if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+            const t = e.target;
+            if (t.closest && t.closest('input, textarea, select, [contenteditable="true"]')) return;
+            e.preventDefault();
+            input.focus();
+          });
+        };
+
+
+        const initBack = () => {
+          const btn = root.querySelector('[data-back]');
+          if (!btn) return;
+          btn.addEventListener('click', () => {
+            if (window.history.length > 1) window.history.back();
+            else window.location.href = root.querySelector('.cl-error01__primary').getAttribute('href');
+          });
+        };
+
+        initFilter();
+        initBack();
+      })();
+    </script>
+  </body>
+
+</html>
